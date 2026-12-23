@@ -1,4 +1,4 @@
-# 每日待办 · Daily Todo
+# <img src="assets/Daily-Todo.png" width="48" alt=""> 每日待办 · Daily Todo
 
 一个中文 Windows 桌面待办小组件。把今天的任务留在桌面上，打开其他应用时，它会留在普通窗口后面。程序使用 C# 和 WPF 编写，本地运行，无需账号或网络。
 

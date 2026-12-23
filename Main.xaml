@@ -119,7 +119,8 @@
    <Button Name="Settings" Content="设置" DockPanel.Dock="Right" Margin="0,0,6,0" Padding="9,7" FontSize="13" ToolTip="调整玻璃外观"/>
    <Border Background="#C8F4FEFF" CornerRadius="14" Padding="8,0" Margin="0,0,8,0">
    <DockPanel Name="Grip" Background="Transparent" Cursor="SizeAll" ToolTip="按住此处拖动，松开后记住位置">
-    <TextBlock Text="⠿" Foreground="#365F65" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+    <Image Name="AppIcon" Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,5,0"
+           RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
     <TextBlock Text="每日待办" FontSize="19" VerticalAlignment="Center" FontWeight="Bold"/>
     <TextBlock Name="Count" Margin="7,0,0,0" FontSize="12" VerticalAlignment="Center" Foreground="#06544E" TextTrimming="CharacterEllipsis"/>
    </DockPanel>

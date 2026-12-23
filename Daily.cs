@@ -9,6 +9,7 @@ using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Globalization;
 
@@ -44,6 +45,17 @@ public sealed partial class Daily
         folder = directory;
         using (var stream = typeof(Daily).Assembly.GetManifestResourceStream("Main.xaml"))
             View = (Window)XamlReader.Load(stream);
+        using (var stream = typeof(Daily).Assembly.GetManifestResourceStream("Daily-Todo.png"))
+        {
+            var icon = new BitmapImage();
+            icon.BeginInit();
+            icon.CacheOption = BitmapCacheOption.OnLoad;
+            icon.StreamSource = stream;
+            icon.EndInit();
+            icon.Freeze();
+            View.Icon = icon;
+            Find<Image>("AppIcon").Source = icon;
+        }
         day = Find<DatePicker>("Day");
         entry = Find<TextBox>("Entry");
         add = Find<Button>("Add");
