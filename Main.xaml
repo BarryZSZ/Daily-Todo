@@ -1,0 +1,289 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="每日待办" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+ ShowActivated="False" Topmost="False" AllowsTransparency="True" Background="Transparent" Foreground="#102F38"
+ FontFamily="Microsoft YaHei UI" FontSize="15" UseLayoutRounding="True" Language="zh-CN">
+ <Window.Resources>
+  <ControlTemplate x:Key="GlassDate" TargetType="DatePicker">
+   <Grid Name="PART_Root">
+    <Border Name="DateShell" CornerRadius="16" BorderBrush="#F6FFFFFF" BorderThickness="1" Padding="8,2,3,2">
+     <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1">
+       <GradientStop Color="#F1FFFFFF" Offset="0"/>
+       <GradientStop Color="#D1E4F6F8" Offset="1"/>
+      </LinearGradientBrush>
+     </Border.Background>
+     <DockPanel>
+      <Button Name="PART_Button" AutomationProperties.AutomationId="OpenCalendar" AutomationProperties.Name="选择日期"
+              DockPanel.Dock="Right" ToolTip="打开日历" Width="30" Height="28" Padding="0" Background="#C3CDEEEA">
+       <Grid Width="20" Height="20" IsHitTestVisible="False">
+        <Rectangle Margin="1.5,3,1.5,1" RadiusX="3.5" RadiusY="3.5" Fill="#F6FFFFFF" Stroke="#0B6763" StrokeThickness="1.5"/>
+        <Path Stroke="#0B6763" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M2,8 H18 M6,1 V5 M14,1 V5"/>
+        <Path Stroke="#0B6763" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M6.4,13 L9,15.4 L13.7,10.8"/>
+       </Grid>
+      </Button>
+      <DatePickerTextBox Name="PART_TextBox" AutomationProperties.AutomationId="DateInput" Background="Transparent"
+        BorderThickness="0" FontSize="14" FontWeight="SemiBold" Foreground="#153F45" VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
+       <DatePickerTextBox.Template>
+        <ControlTemplate TargetType="DatePickerTextBox">
+         <Border Background="Transparent"><ScrollViewer Name="PART_ContentHost" VerticalAlignment="Center" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/></Border>
+        </ControlTemplate>
+       </DatePickerTextBox.Template>
+      </DatePickerTextBox>
+     </DockPanel>
+    </Border>
+    <Popup Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" StaysOpen="False" Focusable="False"/>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="DateShell" Property="BorderBrush" Value="#16877D"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="LevelStyle" TargetType="ComboBox">
+   <Grid>
+    <ToggleButton Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+     <ToggleButton.Template>
+      <ControlTemplate TargetType="ToggleButton">
+       <Border Name="Pill" CornerRadius="15" BorderBrush="#F4FFFFFF" BorderThickness="1" Background="#D9F4FAFF"/>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pill" Property="Background" Value="#FFFFFFFF"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate>
+     </ToggleButton.Template>
+    </ToggleButton>
+    <DockPanel IsHitTestVisible="False" Margin="5,0,6,0" VerticalAlignment="Center">
+     <Path DockPanel.Dock="Right" VerticalAlignment="Center" Stroke="#21454C" StrokeThickness="1.5" Data="M0,0 L4,4 L8,0"/>
+     <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" HorizontalAlignment="Left"/>
+    </DockPanel>
+    <Popup Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
+     <Border Background="#F4EDF7FA" BorderBrush="White" BorderThickness="1" Padding="5" CornerRadius="14">
+      <ItemsPresenter/>
+     </Border>
+    </Popup>
+   </Grid>
+  </ControlTemplate>
+  <ControlTemplate x:Key="ResizeHandle" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Thumb">
+   <Border Background="Transparent"/>
+  </ControlTemplate>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#D9F8FEFF"/>
+   <Setter Property="Foreground" Value="#134447"/>
+   <Setter Property="Padding" Value="12,7"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Box" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+       <ContentPresenter Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#D3F5EF"/><Setter TargetName="Caption" Property="TextElement.Foreground" Value="#074844"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Background" Value="#ADE2DA"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Background" Value="#D0DBE9E9"/><Setter TargetName="Caption" Property="TextElement.Foreground" Value="#304D52"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Name="Frame">
+ <Border Name="Glass" CornerRadius="23" BorderThickness="1">
+  <Border.BorderBrush>
+   <LinearGradientBrush StartPoint="0,0" EndPoint="0.75,1">
+    <GradientStop Color="#FFFFFFFF" Offset="0"/>
+    <GradientStop Color="#AAEDFAFF" Offset="0.32"/>
+    <GradientStop Color="#526EA3A9" Offset="0.64"/>
+    <GradientStop Color="#EDF7FEFF" Offset="1"/>
+   </LinearGradientBrush>
+  </Border.BorderBrush>
+  <Border.Background>
+   <LinearGradientBrush StartPoint="0.2,0" EndPoint="0.75,1">
+    <GradientStop Color="#B5FAFFFF" Offset="0"/>
+    <GradientStop Color="#5ADAF4FF" Offset="0.26"/>
+    <GradientStop Color="#32D6F5F4" Offset="0.6"/>
+    <GradientStop Color="#47D7F6F2" Offset="0.9"/>
+    <GradientStop Color="#78E3FBFF" Offset="1"/>
+   </LinearGradientBrush>
+  </Border.Background>
+ </Border>
+ <Border Name="Glint" CornerRadius="23" IsHitTestVisible="False">
+  <Border.Background>
+   <RadialGradientBrush Center="0.15,0.05" GradientOrigin="0.15,0.05" RadiusX="0.48" RadiusY="0.38">
+    <GradientStop Color="#55FFFFFF" Offset="0"/>
+    <GradientStop Color="#00FFFFFF" Offset="1"/>
+   </RadialGradientBrush>
+  </Border.Background>
+ </Border>
+ <Border Margin="1" CornerRadius="22" BorderBrush="#45FFFFFF" BorderThickness="1">
+ <DockPanel Name="Body" Margin="16">
+  <DockPanel DockPanel.Dock="Top">
+   <Button Name="Exit" Content="退出" DockPanel.Dock="Right" FontSize="13" Padding="9,7" ToolTip="退出每日待办"/>
+   <Button Name="Settings" Content="设置" DockPanel.Dock="Right" Margin="0,0,6,0" Padding="9,7" FontSize="13" ToolTip="调整玻璃外观"/>
+   <Border Background="#C8F4FEFF" CornerRadius="14" Padding="8,0" Margin="0,0,8,0">
+   <DockPanel Name="Grip" Background="Transparent" Cursor="SizeAll" ToolTip="按住此处拖动，松开后记住位置">
+    <TextBlock Text="⠿" Foreground="#365F65" FontSize="18" VerticalAlignment="Center" Margin="0,0,5,0"/>
+    <TextBlock Text="每日待办" FontSize="19" VerticalAlignment="Center" FontWeight="Bold"/>
+    <TextBlock Name="Count" Margin="7,0,0,0" FontSize="12" VerticalAlignment="Center" Foreground="#06544E" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+   </Border>
+  </DockPanel>
+  <ProgressBar DockPanel.Dock="Top" Name="Progress" Height="4" Margin="0,12,0,14" BorderThickness="0" Background="#DCE7E7" Foreground="#17877A"/>
+  <Border Name="Appearance" DockPanel.Dock="Top" Visibility="Collapsed" CornerRadius="16" Background="#F2F5FAFB" Padding="13,10" Margin="0,0,0,10">
+   <StackPanel>
+    <DockPanel>
+     <Button Name="ResetLook" DockPanel.Dock="Right" Content="恢复默认" FontSize="12" Padding="8,4"/>
+     <TextBlock Text="玻璃外观" FontWeight="Bold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <Grid Margin="0,6,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="34"/></Grid.RowDefinitions>
+     <TextBlock Text="背景透明度" FontSize="13" VerticalAlignment="Center"/>
+     <Slider Name="GlassLevel" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" AutomationProperties.Name="背景透明度"/>
+     <TextBlock Name="GlassValue" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" FontSize="13"/>
+     <TextBlock Grid.Row="1" Text="卡片透明度" FontSize="13" VerticalAlignment="Center"/>
+     <Slider Name="CardLevel" Grid.Row="1" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" AutomationProperties.Name="卡片透明度"/>
+     <TextBlock Name="CardValue" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" FontSize="13"/>
+    </Grid>
+    <DockPanel Margin="0,5,0,6">
+     <TextBox Name="Hex" DockPanel.Dock="Right" MaxLength="7" Width="88" Padding="4,3" FontSize="13" ToolTip="可输入十六进制颜色，例如 #D6F5F4"/>
+     <Border Name="Sample" DockPanel.Dock="Right" Width="22" Height="22" Margin="5,0,6,0" CornerRadius="7" BorderBrush="#68949899" BorderThickness="1"/>
+     <TextBlock Text="基础颜色" FontSize="13" VerticalAlignment="Center"/>
+    </DockPanel>
+    <UniformGrid Name="Swatches" Rows="1"/>
+    <TextBlock Name="LookNote" FontSize="12" Foreground="#385A5F" Margin="1,7,0,0" TextWrapping="Wrap"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Name="Modes" DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button Name="Tomorrow" DockPanel.Dock="Right" Content="明天" Padding="8,7" Margin="5,0,0,0"/>
+   <Button Name="Today" DockPanel.Dock="Right" Content="今天" Padding="8,7" Margin="5,0,0,0"/>
+   <Button Name="Stats" DockPanel.Dock="Right" Margin="6,0,0,0" Padding="8,6" ToolTip="查看周统计和月统计" AutomationProperties.Name="统计">
+    <StackPanel Orientation="Horizontal">
+     <Path Data="M1,15 V9 M6,15 V2 M11,15 V5" Stroke="#10736B" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+     <TextBlock Text="统计" Margin="5,0,0,0"/>
+    </StackPanel>
+   </Button>
+   <UniformGrid Rows="1">
+    <Button Name="DailyMode" Content="日" Margin="0,0,3,0"/>
+    <Button Name="WeeklyMode" Content="周" Margin="0,0,3,0"/>
+    <Button Name="MonthlyMode" Content="月"/>
+   </UniformGrid>
+  </DockPanel>
+  <DockPanel Name="DateBar" DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button Name="Repeat" Content="不重复" DockPanel.Dock="Right" Margin="6,0,0,0" FontSize="13" Padding="9,6"/>
+   <Button Name="Prev" Content="‹" FontSize="19" ToolTip="前一天"/>
+   <Button Name="Next" DockPanel.Dock="Right" Content="›" FontSize="19" ToolTip="后一天"/>
+   <DatePicker Name="Day" Margin="6,0" Template="{StaticResource GlassDate}" FirstDayOfWeek="Monday" SelectedDateFormat="Short"/>
+  </DockPanel>
+  <Border DockPanel.Dock="Bottom" CornerRadius="11" Background="#DBF4FCFD" HorizontalAlignment="Left" Padding="9,2" Margin="0,6,12,0">
+   <TextBlock Name="Status" Foreground="#23484E" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+  </Border>
+  <DockPanel>
+  <DockPanel Name="CalendarPanel" DockPanel.Dock="Top">
+   <Border DockPanel.Dock="Top" CornerRadius="9" Background="#D4F3FCFC">
+   <UniformGrid Name="Weekdays" Columns="7" Height="20" TextBlock.FontSize="12" TextBlock.Foreground="#21474C">
+    <TextBlock TextAlignment="Center" Text="一"/><TextBlock TextAlignment="Center" Text="二"/>
+    <TextBlock TextAlignment="Center" Text="三"/><TextBlock TextAlignment="Center" Text="四"/>
+    <TextBlock TextAlignment="Center" Text="五"/><TextBlock TextAlignment="Center" Text="六"/>
+    <TextBlock TextAlignment="Center" Text="日"/>
+   </UniformGrid>
+   </Border>
+   <ScrollViewer Name="CalendarScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Top">
+    <UniformGrid Name="Dates" Columns="7" VerticalAlignment="Top"/>
+   </ScrollViewer>
+  </DockPanel>
+  <DockPanel Name="Editor" DockPanel.Dock="Top" Margin="0,0,0,10">
+   <Button Name="Add" DockPanel.Dock="Right" Content="添加" Background="#10736B" Foreground="White" Padding="12,10" Margin="6,0,0,0"/>
+   <Button Name="CancelEdit" DockPanel.Dock="Right" Content="取消" Visibility="Collapsed" Padding="7,8" Margin="6,0,0,0"/>
+   <ContentControl Name="NewLevel" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,6,0"/>
+   <Border Background="#EFFBFFFF" CornerRadius="12" BorderBrush="#CBFFFFFF" BorderThickness="1" Padding="10,0">
+    <Grid>
+     <TextBlock Name="Hint" Text="输入待办，按回车添加" FontSize="13" Foreground="#435F65" VerticalAlignment="Center"/>
+     <TextBox Name="Entry" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" MaxLength="500"/>
+    </Grid>
+   </Border>
+  </DockPanel>
+  <Grid>
+   <Border Name="Empty" Background="#D8F4FCFD" CornerRadius="16" Padding="16,6" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <TextBlock Foreground="#284950" Text="这一天还没有待办"/>
+   </Border>
+   <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Name="Rows"/>
+   </ScrollViewer>
+  </Grid>
+  </DockPanel>
+ </DockPanel>
+ </Border>
+ <Path Stroke="#34676A" StrokeThickness="1.5" Data="M 0,9 L 9,0 M 5,9 L 9,5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10" IsHitTestVisible="False"/>
+ <Border Name="StatsPanel" Background="#66203D45" CornerRadius="23" Visibility="Collapsed">
+  <Border Margin="10" MaxWidth="510" MaxHeight="640" Background="#F9EFF6F7" BorderBrush="#FFFFFFFF" BorderThickness="1" Padding="12" CornerRadius="19">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="1,0,1,10">
+     <Button Name="CloseStats" Content="返回" DockPanel.Dock="Right" FontSize="13" Padding="10,6"/>
+     <TextBlock Text="任务统计" FontWeight="Bold" FontSize="18" VerticalAlignment="Center"/>
+    </DockPanel>
+    <UniformGrid DockPanel.Dock="Top" Rows="1">
+     <Button Name="StatsWeek" Content="周统计" Margin="0,0,3,0"/>
+     <Button Name="StatsMonth" Content="月统计" Margin="3,0,0,0"/>
+    </UniformGrid>
+    <DockPanel DockPanel.Dock="Top" Margin="0,9,0,9">
+     <Button Name="StatsPrev" Content="‹" Padding="10,3" FontSize="19"/>
+     <Button Name="StatsNext" DockPanel.Dock="Right" Content="›" Padding="10,3" FontSize="19"/>
+     <TextBlock Name="StatsRange" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ScrollViewer Name="StatsScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+     <StackPanel>
+      <TextBlock Name="StatsError" Foreground="#A42B41" TextWrapping="Wrap" Visibility="Collapsed"/>
+      <StackPanel Name="StatsCharts">
+       <Border CornerRadius="15" Background="#F8FFFFFF" Padding="12">
+        <DockPanel>
+         <Grid Name="StatsPie" Width="108" Height="108" Margin="0,2,13,2" VerticalAlignment="Center"/>
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock Name="StatsTotal" FontSize="16" FontWeight="SemiBold"/>
+          <TextBlock Name="StatsRate" Foreground="#076960" FontSize="14" Margin="0,3,0,5"/>
+          <StackPanel Orientation="Horizontal">
+           <Ellipse Width="9" Height="9" Fill="#10736B" Margin="0,0,6,0"/>
+           <TextBlock Name="StatsDone" FontSize="13"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+           <Ellipse Width="9" Height="9" Fill="#BFD4DC" Margin="0,0,6,0"/>
+           <TextBlock Name="StatsOpen" FontSize="13"/>
+          </StackPanel>
+         </StackPanel>
+        </DockPanel>
+       </Border>
+       <Border Background="#F8FFFFFF" CornerRadius="15" Margin="0,9,0,0" Padding="10,12">
+        <StackPanel>
+         <DockPanel>
+          <TextBlock Text="紧急程度" FontWeight="SemiBold"/>
+          <TextBlock Text="已完成 / 总数" HorizontalAlignment="Right" FontSize="12" Foreground="#41626A" VerticalAlignment="Center"/>
+         </DockPanel>
+         <UniformGrid Name="StatsBars" Rows="1" Margin="0,12,0,0"/>
+         <TextBlock Text="深色为已完成，浅色为未完成" FontSize="12" HorizontalAlignment="Center" Foreground="#42616A" Margin="0,9,0,0"/>
+        </StackPanel>
+       </Border>
+       <TextBlock Name="StatsNote" Margin="5,10,5,2" Foreground="#45616B" FontSize="12" TextWrapping="Wrap"/>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Border>
+ <Border Name="RulePanel" Background="#60223F46" CornerRadius="23" Visibility="Collapsed">
+  <Border MaxWidth="400" VerticalAlignment="Center" Margin="10" Padding="13" CornerRadius="20" Background="#FAF1F8FA" BorderBrush="White" BorderThickness="1">
+   <StackPanel>
+    <TextBlock Text="重复规则" FontWeight="Bold" FontSize="17" Margin="3,0,0,9"/>
+    <UniformGrid Rows="1" TextBlock.FontSize="13">
+     <Button Name="Once" Content="不重复" Padding="2,7" Margin="2"/>
+     <Button Name="DailyRule" Content="每天" Padding="2,7" Margin="2"/>
+     <Button Name="WeeklyRule" Content="每周" Padding="2,7" Margin="2"/>
+     <Button Name="MonthlyRule" Content="每月" Padding="2,7" Margin="2"/>
+    </UniformGrid>
+    <UniformGrid Name="Choices" Columns="7" Margin="0,6,0,0"/>
+    <TextBlock Name="RuleNote" FontSize="12" Foreground="#345960" Margin="3,7,3,10" TextWrapping="Wrap"/>
+    <DockPanel LastChildFill="False">
+     <Button Name="AcceptRule" DockPanel.Dock="Right" Background="#10736B" Foreground="White" Content="确定" Margin="6,0,0,0"/>
+     <Button Name="CancelRule" DockPanel.Dock="Right" Content="取消"/>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+ </Border>
+ </Grid>
+</Window>

@@ -1,0 +1,27 @@
+# Local tasks and preferences, including copies in development folders
+data/
+*.xml
+position.txt
+appearance.txt
+last-day.txt
+*.lock
+*.tmp
+
+# Isolated UI tests and release workspaces
+/test-*/
+/.publish/
+/system-commandline-sentinel-files/
+/dist/
+*.zip
+*.exe
+*.pdb
+*.dll
+*.log
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.env*
+Thumbs.db
+Desktop.ini
